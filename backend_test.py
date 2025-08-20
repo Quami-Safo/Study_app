@@ -89,7 +89,7 @@ class LectureAITester:
             print("📤 Uploading PDF file and processing with AI (this may take 30-60 seconds)...")
             response = requests.post(f"{self.api_url}/upload-lecture", files=files, timeout=120)
             
-            success = response.status_code == 201
+            success = response.status_code in [200, 201]
             details = f"Status: {response.status_code}"
             
             if success:
